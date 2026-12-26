@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syntenomica: one sharp picture from a microscope video</title>
+<meta name="description" content="Turn the focus of a real microscope recording in your browser, then combine all 24 frames into one sharp picture. Syntenomica does it on your Android phone.">
+<link rel="canonical" href="https://syntenomica.github.io/">
+<meta name="theme-color" content="#0b1011">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://syntenomica.github.io/">
+<meta property="og:title" content="Can you get all of it in focus?">
+<meta property="og:description" content="A real microscope recording to focus by hand. Then let all 24 frames become one picture.">
+<meta property="og:image" content="https://syntenomica.github.io/focus/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b1011'/%3E%3Cg fill='none' stroke='%2388cbbb' stroke-width='2.4'%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Cpath d='M20 3v11M20 26v11M3 20h11M26 20h11'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="image" href="focus/00.webp">
+<style>
+:root{--bg:#0b1011;--ink:#e3ebe8;--muted:#a3b4ae;--line:#2a3735;--mint:#88cbbb;--deep:#0b1f1a;--glass:#e6ece9;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--mint);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:6px}
+.wrap{max-width:78rem;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;justify-content:space-between;height:72px}
+.name{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.lang{font:inherit;font-size:15px;color:var(--ink);background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--muted)}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-weight:300;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.35rem,4.9vw,4.5rem)}
+h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}
+p{margin:0;max-width:34rem}
+.scope{display:grid;grid-template-columns:minmax(0,1fr) min(47vw,calc(100svh - 190px),640px);grid-template-areas:"say eye" "do eye";column-gap:clamp(32px,6vw,96px);align-items:center;min-height:min(calc(100svh - 72px),800px);padding-bottom:36px}
+.say{grid-area:say;align-self:end;display:flex;flex-direction:column;justify-content:flex-end}
+.say p{margin-top:20px;font-size:1.12rem;color:var(--muted)}
+.do{grid-area:do;align-self:start;margin-top:30px}
+.eye{grid-area:eye}
+.field{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--glass);cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 10px #050808,0 0 0 11px var(--line)}
+.field canvas,.field noscript img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.field::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 50px 8px rgba(5,8,8,.42);pointer-events:none}
+.aim{position:absolute;width:58px;height:58px;margin:-29px;border:2px solid #0b3a30;outline:2px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s}
+.aim.on{opacity:1}
+.read{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.read output{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.read span{color:var(--muted);font-size:.94rem;text-align:right}
+.comb{position:relative;height:64px;margin:6px 0 20px;display:flex;align-items:flex-end;justify-content:space-between}
+.comb i{width:2px;height:24px;background:#4a5b57;border-radius:1px;transition:background .2s}
+.comb i.seen{background:var(--mint)}
+.comb i.now{height:52px;width:4px;margin:0 -1px;background:var(--ink)}
+.comb.all i{height:40px;background:var(--mint)}
+.comb input{position:absolute;inset:0 -14px;width:calc(100% + 28px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.comb:has(:focus-visible){outline:3px solid var(--mint);outline-offset:6px;border-radius:4px}
+.acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:14px;border:1.5px solid var(--mint);background:none;color:var(--mint);font-family:inherit;font-size:1.02rem;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#17312b}
+.btn.main{background:var(--mint);color:var(--deep)}
+.btn.main:hover{background:#a4dccf}
+.small{font-size:.92rem;color:var(--muted)}
+.below{margin-top:16px}
+.band{border-top:1px solid var(--line);padding:clamp(56px,8vw,104px) 0}
+.join{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(32px,7vw,110px)}
+.join .btn{margin-top:30px}
+.mail{margin-top:18px}
+.mail button{font:inherit;color:var(--mint);background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+ol{margin:0;padding:0;list-style:none;counter-reset:n}
+ol li{counter-increment:n;display:grid;grid-template-columns:2.4rem 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
+ol li:first-child{padding-top:4px}
+ol li:last-child{border:0}
+ol li::before{content:counter(n);color:var(--mint);font-size:1.35rem;font-weight:300;line-height:1.2}
+ol b{font-weight:600}
+ol p{color:var(--muted);margin-top:4px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);margin:40px 0 0}
+dt{font-weight:600;font-size:1.08rem}
+dd{margin:6px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:.94rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
+footer a{color:var(--ink);padding:6px 0}
+footer span{flex:1 1 16rem;padding:6px 0}
+@media(max-width:820px){
+ .top{height:58px}
+ .scope{display:block;min-height:0;padding-bottom:52px}
+ .say{justify-content:flex-start}
+ .say p{margin-top:12px;font-size:1.03rem}
+ .eye{width:min(100% - 22px,54svh);margin:28px auto 26px}
+ .do{margin-top:0}
+ .comb{margin-bottom:16px}
+ .acts .btn{width:100%}
+ .join,dl{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top"><span class="name">Syntenomica</span><button class="lang" type="button" id="lang" lang="hu">Magyarul</button></header>
+<main>
+<section class="wrap scope" aria-labelledby="title">
+ <div class="say">
+  <h1 id="title" aria-live="polite" data-hu="Be tudod állítani, hogy minden éles legyen?">Can you get all of it in focus?</h1>
+  <p id="lede" data-hu="Ez egy valódi mikroszkópos felvétel. Csúsztasd a fókuszt, vagy koppints egy részletre.">This is a real microscope recording. Slide the focus, or tap a detail.</p>
+ </div>
+ <div class="eye"><div class="field" id="field">
+  <canvas id="view" width="840" height="840" role="img" aria-label="A plant fragment under the microscope" data-hu-label="Növénydarab a mikroszkóp alatt"></canvas>
+  <noscript><img src="focus/composite.webp" alt="A plant fragment, sharp all over: a composite computed from 24 frames"></noscript>
+  <div class="aim" id="aim"></div>
+ </div></div>
+ <div class="do">
+  <div class="read"><output id="count" for="focus">1 / 24</output><span id="hint"></span></div>
+  <div class="comb" id="comb"><input id="focus" type="range" min="0" max="23" value="0" step="1" aria-label="Focus" data-hu-label="Fókusz"></div>
+  <div class="acts"><button class="btn main" id="merge" type="button" data-hu="Mind a 24 egy képpé">Combine all 24 frames</button><a href="#join" id="try" data-hu="Kérem az appot">Get the app</a></div>
+  <p class="small below" data-hu="Növénydarab, egy hárommásodperces felvétel 24 képkockája. A fényerőt az oldalhoz egyenlítettük ki.">Plant fragment, 24 frames of a three-second recording. Brightness evened out for this page.</p>
+ </div>
+</section>
+
+<section class="band" id="join"><div class="wrap join">
+ <div>
+  <h2 data-hu="Csináld meg a saját mintáddal.">Now do it with your own specimen.</h2>
+  <p style="margin-top:18px;color:var(--muted)" data-hu="A Syntenomica Android-app, amely a telefonodon dolgozza fel a mikroszkópos videóidat. Most zárt teszten van: ingyenes, és a helyet e-mailben kérheted.">Syntenomica is an Android app that works on your microscope videos on the phone itself. It is in closed testing now: free, and you ask for a place by email.</p>
+  <a class="btn main" id="mail" href="mailto:syntenomica@gmail.com" data-hu="Kérek egy helyet a tesztben">Ask for a place in the test</a>
+  <p class="small mail"><span data-hu="Nem nyílik meg a levelező?">No mail app here?</span> <button type="button" id="copy" data-hu="A syntenomica@gmail.com másolása">Copy syntenomica@gmail.com</button></p>
+ </div>
+ <ol>
+  <li><div><b data-hu="Írj egy e-mailt">Send one email</b><p data-hu="Add meg benne azt a címet, amelyet a Play Áruházhoz használsz. Android 8.0 vagy újabb kell hozzá.">Include the address you use for Google Play. You need Android 8.0 or later.</p></div></li>
+  <li><div><b data-hu="Telepítsd a Play Áruházból">Install it from Google Play</b><p><span data-hu="A visszaigazolásom után, ugyanazzal a fiókkal:">After my confirmation, with the same account:</span> <a href="https://play.google.com/apps/testing/com.syntenomica.trace" data-hu="csatlakozz itt">join here</a>.</p></div></li>
+  <li><div><b data-hu="Próbáld ki, és írd meg, hol akadtál el">Try it, and tell me where you got stuck</b><p><span data-hu="Kérlek, legalább 14 egymást követő napig maradj a tesztben. Mikroszkóp nélkül is megy:">Please stay in the test for at least 14 days in a row. No microscope? Use the</span> <a href="https://github.com/Syntenomica/Syntenomica/raw/refs/heads/main/assets/android-closed-test.zip" data-hu="itt a próbavideó">practice clip</a>.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2 data-hu="Ami az éles kép után jön">What comes after the sharp picture</h2>
+ <dl>
+  <div><dt data-hu="Számolj és mérj">Count and measure</dt><dd data-hu="Jelölések, hosszak és területek a képen. Mikrométerben akkor, ha kalibráltad.">Marks, lengths and areas on the image. In micrometres once you have calibrated it.</dd></div>
+  <div><dt data-hu="Relief">Relief</dt><dd data-hu="Az élességből számolt, forgatható felszín. A magassága relatív, nem mért mélység.">A surface you can turn, computed from sharpness. Its height is relative, not a measured depth.</dd></div>
+  <div><dt data-hu="Vidd tovább">Take it with you</dt><dd data-hu="Képek és mérések egy csomagban, amelyet Python vagy R is beolvas.">Pictures and measurements in one package that Python or R can read.</dd></div>
+ </dl>
+ <p class="small" style="margin-top:44px" data-hu="A feldolgozás a telefonodon fut. Nincs fiók, nincs hirdetés. A Syntenomica nem diagnosztikai eszköz.">Processing runs on your phone. No account, no ads. Syntenomica is not a diagnostic tool.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span data-hu="A Syntenomicát Sági Dániel készíti Magyarországon.">Syntenomica is made by Dániel Sági in Hungary.</span><a href="privacy/" data-hu="Adatvédelem (angolul)">Privacy</a><a href="https://github.com/Syntenomica">GitHub</a><a href="mailto:syntenomica@gmail.com">syntenomica@gmail.com</a></div></footer>
+
+<script>
+(() => {
+const N = 24, S = 840, $ = id => document.getElementById(id);
+const view = $('view'), ctx = view.getContext('2d'), focus = $('focus'), comb = $('comb'), field = $('field'), aim = $('aim');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const load = src => { const i = new Image(); i.decoding = 'async'; i.src = src; return i; };
+const frames = Array.from({length: N}, (_, i) => load(`focus/${String(i).padStart(2, '0')}.webp`));
+const whole = load('focus/composite.webp');
+const ok = i => i.complete && i.naturalWidth > 0;
+const T = {
+ en: {h: 'Can you get all of it in focus?', p: 'This is a real microscope recording. Slide the focus, or tap a detail.',
+  h2: 'There is no such frame.', p2: 'Each one is sharp somewhere else. So take the sharp part of every frame.',
+  h3: 'All 24, in one picture.', p3: 'No camera took this one. It is computed from the sharp parts, which is what the app does with your video.',
+  merge: 'Combine all 24 frames', back: 'Turn the focus again', done: 'Computed composite', hint: 'fine focus', copied: 'Copied', copy: 'Copy syntenomica@gmail.com',
+  title: 'Syntenomica: one sharp picture from a microscope video', other: 'Magyarul', frame: n => `Frame ${n} of 24`,
+  mail: ['Syntenomica Android closed test', 'Hello,\n\nI would like to join the closed test.\n\nMy Google Play address: \nMy phone and Android version: \nWhat I look at under the microscope: \n']},
+ hu: {h: 'Be tudod állítani, hogy minden éles legyen?', p: 'Ez egy valódi mikroszkópos felvétel. Csúsztasd a fókuszt, vagy koppints egy részletre.',
+  h2: 'Nincs ilyen képkocka.', p2: 'Mindegyik máshol éles. Vedd hát mindegyikből az éles részt.',
+  h3: 'Mind a 24, egyetlen képen.', p3: 'Ezt nem kamera vette fel. Az éles részekből számoltuk, és az app ugyanezt teszi a te videóddal.',
+  merge: 'Mind a 24 egy képpé', back: 'Állítom újra a fókuszt', done: 'Számított kompozit', hint: 'finomfókusz', copied: 'Kimásolva', copy: 'A syntenomica@gmail.com másolása',
+  title: 'Syntenomica: egyetlen éles kép egy mikroszkópos videóból', other: 'In English', frame: n => `${n}. képkocka a 24-ből`,
+  mail: ['Syntenomica tesztjelentkezés', 'Szia!\n\nSzeretnék csatlakozni a zárt teszthez.\n\nA Play Áruházhoz használt címem: \nA telefonom és az Android verziója: \nAmit mikroszkóp alatt nézek: \n']}
+};
+let lang = 'en', mode = 'look', at = 0, map = null, run = 0;
+const seen = new Set([0]);
+const ticks = Array.from({length: N}, () => comb.insertBefore(document.createElement('i'), focus));
+
+function say() {
+ const t = T[lang], k = mode === 'done' ? '3' : mode === 'look' && seen.size >= 16 ? '2' : '';
+ if ($('title').textContent !== t['h' + k]) $('title').textContent = t['h' + k];
+ $('lede').textContent = t['p' + k];
+ $('merge').textContent = mode === 'look' ? t.merge : t.back;
+ $('merge').classList.toggle('main', mode === 'look');
+ $('try').className = mode === 'done' ? 'btn main' : '';
+ $('count').textContent = mode === 'done' ? t.done : `${at + 1} / ${N}`;
+ $('hint').textContent = mode === 'done' ? '' : t.hint;
+ focus.setAttribute('aria-valuetext', t.frame(at + 1));
+}
+// Room for the longest of the three texts, so the focus never slips from under the finger.
+function room() {
+ const box = document.querySelector('.say'), h = $('title').textContent, p = $('lede').textContent;
+ box.style.minHeight = ''; let most = 0;
+ for (const k of ['', '2', '3']) { $('title').textContent = T[lang]['h' + k]; $('lede').textContent = T[lang]['p' + k]; most = Math.max(most, box.offsetHeight); }
+ $('title').textContent = h; $('lede').textContent = p; box.style.minHeight = most + 'px';
+}
+let wide = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; room(); } });
+function draw() {
+ // The nearest frame that has arrived, so a slow line still answers the finger.
+ let best = null;
+ for (let d = 0; d < N && !best; d++) for (const i of [at - d, at + d]) if (!best && frames[i] && ok(frames[i])) best = frames[i];
+ if (mode === 'done' && ok(whole)) best = whole;
+ if (best) ctx.drawImage(best, 0, 0, S, S);
+ ticks.forEach((t, i) => t.className = (seen.has(i) ? 'seen' : '') + (i === at && mode !== 'done' ? ' now' : ''));
+ comb.classList.toggle('all', mode === 'done');
+}
+function go(i, own = true) {
+ run++; mode = 'look'; at = Math.max(0, Math.min(N - 1, i)); focus.value = at;
+ if (own) seen.add(at);
+ draw(); say();
+}
+frames.forEach(f => f.addEventListener('load', () => { if (mode === 'look') draw(); }));
+
+// The sharpest frame at every place, measured from the frames; '.' where there is only background.
+const loaded = fetch('focus/sharpest.json').then(r => r.json()).then(s => map = [...s].map(c => c === '.' ? -1 : c.charCodeAt(0) - 97)).catch(() => {});
+function sharpestAt(x, y) {
+ if (!map) return -1;
+ const cx = Math.floor(x * 60), cy = Math.floor(y * 60); let best = -1, near = 26;
+ for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) {
+  const u = cx + i, v = cy + j, d = i * i + j * j;
+  if (u >= 0 && v >= 0 && u < 60 && v < 60 && map[v * 60 + u] >= 0 && d < near) { near = d; best = map[v * 60 + u]; }
+ }
+ return best;
+}
+function glide(to) {
+ if (still) return go(to);
+ go(at); const id = run;
+ const step = () => { if (id !== run || at === to) return; at += Math.sign(to - at); seen.add(at); focus.value = at; draw(); say(); setTimeout(step, 34); };
+ step();
+}
+
+async function merge() {
+ const id = ++run;
+ if (!ok(whole)) await whole.decode().catch(() => {});
+ await loaded;
+ if (id !== run || !ok(whole)) return;
+ mode = 'merge'; aim.classList.remove('on');
+ if (!still && map) {
+  const small = new OffscreenCanvasLike(60), big = new OffscreenCanvasLike(S), m = small.getContext('2d'), b = big.getContext('2d');
+  await new Promise(done => {
+   let i = 0;
+   const step = () => {
+    if (id !== run) return done();
+    const px = m.createImageData(60, 60);
+    map.forEach((v, k) => { px.data[k * 4 + 3] = v >= 0 && v <= i ? 255 : 0; });
+    m.putImageData(px, 0, 0);
+    if (ok(frames[i])) ctx.drawImage(frames[i], 0, 0, S, S);
+    b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, S, S); b.filter = 'blur(6px)'; b.drawImage(small, 0, 0, S, S); b.filter = 'none';
+    b.globalCompositeOperation = 'source-in'; b.drawImage(whole, 0, 0, S, S);
+    ctx.drawImage(big, 0, 0);
+    ticks.forEach((t, k) => t.className = k <= i ? 'seen' + (k === i ? ' now' : '') : '');
+    $('count').textContent = `${i + 1} / ${N}`;
+    if (++i < N) setTimeout(step, 75); else done();
+   };
+   step();
+  });
+ }
+ if (id !== run) return;
+ mode = 'done'; draw(); say();
+}
+function OffscreenCanvasLike(size) { const c = document.createElement('canvas'); c.width = c.height = size; return c; }
+
+focus.addEventListener('input', () => { aim.classList.remove('on'); go(+focus.value); });
+$('merge').addEventListener('click', () => { if (mode === 'look') merge(); else { seen.clear(); go(0); } });
+
+// On the picture: a tap asks for the place under it, a sideways drag turns the focus.
+let down = null;
+field.addEventListener('pointerdown', e => { if (e.button) return; down = {x: e.clientX, from: at, moved: false}; field.setPointerCapture(e.pointerId); });
+field.addEventListener('pointermove', e => {
+ if (!down) return;
+ const dx = e.clientX - down.x;
+ if (Math.abs(dx) > 8) down.moved = true;
+ if (down.moved) { aim.classList.remove('on'); go(down.from + Math.round(dx / field.clientWidth * N * 1.3)); }
+});
+field.addEventListener('pointercancel', () => down = null);
+field.addEventListener('pointerup', e => {
+ if (down && !down.moved) {
+  const r = field.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, to = sharpestAt(x, y);
+  if (to >= 0) { aim.style.left = x * 100 + '%'; aim.style.top = y * 100 + '%'; aim.classList.add('on'); glide(to); }
+ }
+ down = null;
+});
+
+function speak(l) {
+ lang = l; document.documentElement.lang = l; document.title = T[l].title;
+ document.querySelectorAll('[data-hu]').forEach(e => { e.dataset.en ??= e.textContent; e.textContent = e.dataset[l]; });
+ document.querySelectorAll('[data-hu-label]').forEach(e => { e.dataset.enLabel ??= e.getAttribute('aria-label'); e.setAttribute('aria-label', e.dataset[l + 'Label']); });
+ $('lang').textContent = T[l].other; $('lang').lang = l === 'en' ? 'hu' : 'en';
+ const [s, b] = T[l].mail; $('mail').href = `mailto:syntenomica@gmail.com?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b.replace(/\n/g, '\r\n'))}`;
+ say(); room();
+}
+$('lang').addEventListener('click', () => speak(lang === 'en' ? 'hu' : 'en'));
+$('copy').addEventListener('click', async e => {
+ try { await navigator.clipboard.writeText('syntenomica@gmail.com'); e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copy, 1800); } catch { location.href = $('mail').href; }
+});
+const asked = new URLSearchParams(location.search).get('lang');
+speak(asked === 'hu' || asked !== 'en' && navigator.language.toLowerCase().startsWith('hu') ? 'hu' : 'en');
+draw();
+})();
+</script>
+</body>
+</html>
