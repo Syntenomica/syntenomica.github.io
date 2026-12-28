@@ -114,13 +114,13 @@ footer span{flex:1 1 16rem;padding:6px 0}
 <section class="band" id="join"><div class="wrap join">
  <div>
   <h2 data-hu="Csináld meg a saját mintáddal.">Now do it with your own specimen.</h2>
-  <p style="margin-top:18px;color:var(--muted)" data-hu="A Syntenomica Android-app, amely a telefonodon dolgozza fel a mikroszkópos videóidat. Most zárt teszten van: ingyenes, és a helyet e-mailben kérheted.">Syntenomica is an Android app that works on your microscope videos on the phone itself. It is in closed testing now: free, and you ask for a place by email.</p>
-  <a class="btn main" id="mail" href="mailto:syntenomica@gmail.com" data-hu="Kérek egy helyet a tesztben">Ask for a place in the test</a>
-  <p class="small mail"><span data-hu="Nem nyílik meg a levelező?">No mail app here?</span> <button type="button" id="copy" data-hu="A syntenomica@gmail.com másolása">Copy syntenomica@gmail.com</button></p>
+  <p style="margin-top:18px;color:var(--muted)" data-hu="A Syntenomica Android-app, amely a telefonodon dolgozza fel a mikroszkópos videóidat. Most zárt teszten van: ingyenes, és bárki csatlakozhat.">Syntenomica is an Android app that works on your microscope videos on the phone itself. It is in closed testing now: free, and anyone can join.</p>
+  <a class="btn main" href="https://groups.google.com/g/syntenomica-testers" data-hu="Belépek a tesztelők közé">Join the testers</a>
+  <p class="small mail"><span data-hu="Elakadtál? Írj nekem:">Stuck? Write to me:</span> <button type="button" id="copy" data-hu="A syntenomica@gmail.com másolása">Copy syntenomica@gmail.com</button></p>
  </div>
  <ol>
-  <li><div><b data-hu="Írj egy e-mailt">Send one email</b><p data-hu="Add meg benne azt a címet, amelyet a Play Áruházhoz használsz. Android 8.0 vagy újabb kell hozzá.">Include the address you use for Google Play. You need Android 8.0 or later.</p></div></li>
-  <li><div><b data-hu="Telepítsd a Play Áruházból">Install it from Google Play</b><p><span data-hu="A visszaigazolásom után, ugyanazzal a fiókkal:">After my confirmation, with the same account:</span> <a href="https://play.google.com/apps/testing/com.syntenomica.trace" data-hu="csatlakozz itt">join here</a>.</p></div></li>
+  <li><div><b data-hu="Lépj be a tesztelői csoportba">Join the tester group</b><p><span data-hu="Azzal a Google-fiókkal, amelyet a Play Áruházhoz használsz:">With the Google account you use for Google Play:</span> <a href="https://groups.google.com/g/syntenomica-testers" data-hu="a csoport itt van">the group is here</a>. <span data-hu="A többi tag nem látja a címedet. Android 8.0 vagy újabb kell hozzá.">Other members cannot see your address. You need Android 8.0 or later.</span></p></div></li>
+  <li><div><b data-hu="Telepítsd a Play Áruházból">Install it from Google Play</b><p><span data-hu="Ugyanazzal a fiókkal, a belépés után pár perccel:">With the same account, a few minutes after joining:</span> <a href="https://play.google.com/apps/testing/com.syntenomica.trace" data-hu="itt kapcsolódj be a tesztbe">opt in here</a>.</p></div></li>
   <li><div><b data-hu="Próbáld ki, és írd meg, hol akadtál el">Try it, and tell me where you got stuck</b><p><span data-hu="Kérlek, legalább 14 egymást követő napig maradj a tesztben. Mikroszkóp nélkül is megy:">Please stay in the test for at least 14 days in a row. No microscope? Use the</span> <a href="https://github.com/Syntenomica/Syntenomica/raw/refs/heads/main/assets/android-closed-test.zip" data-hu="itt a próbavideó">practice clip</a>.</p></div></li>
  </ol>
 </div></section>
@@ -151,14 +151,12 @@ const T = {
   h2: 'There is no such frame.', p2: 'Each one is sharp somewhere else. So take the sharp part of every frame.',
   h3: 'All 24, in one picture.', p3: 'No camera took this one. It is computed from the sharp parts, which is what the app does with your video.',
   merge: 'Combine all 24 frames', back: 'Turn the focus again', done: 'Computed composite', hint: 'fine focus', copied: 'Copied', copy: 'Copy syntenomica@gmail.com',
-  title: 'Syntenomica: one sharp picture from a microscope video', other: 'Magyarul', frame: n => `Frame ${n} of 24`,
-  mail: ['Syntenomica Android closed test', 'Hello,\n\nI would like to join the closed test.\n\nMy Google Play address: \nMy phone and Android version: \nWhat I look at under the microscope: \n']},
+  title: 'Syntenomica: one sharp picture from a microscope video', other: 'Magyarul', frame: n => `Frame ${n} of 24`},
  hu: {h: 'Be tudod állítani, hogy minden éles legyen?', p: 'Ez egy valódi mikroszkópos felvétel. Csúsztasd a fókuszt, vagy koppints egy részletre.',
   h2: 'Nincs ilyen képkocka.', p2: 'Mindegyik máshol éles. Vedd hát mindegyikből az éles részt.',
   h3: 'Mind a 24, egyetlen képen.', p3: 'Ezt nem kamera vette fel. Az éles részekből számoltuk, és az app ugyanezt teszi a te videóddal.',
   merge: 'Mind a 24 egy képpé', back: 'Állítom újra a fókuszt', done: 'Számított kompozit', hint: 'finomfókusz', copied: 'Kimásolva', copy: 'A syntenomica@gmail.com másolása',
-  title: 'Syntenomica: egyetlen éles kép egy mikroszkópos videóból', other: 'In English', frame: n => `${n}. képkocka a 24-ből`,
-  mail: ['Syntenomica tesztjelentkezés', 'Szia!\n\nSzeretnék csatlakozni a zárt teszthez.\n\nA Play Áruházhoz használt címem: \nA telefonom és az Android verziója: \nAmit mikroszkóp alatt nézek: \n']}
+  title: 'Syntenomica: egyetlen éles kép egy mikroszkópos videóból', other: 'In English', frame: n => `${n}. képkocka a 24-ből`}
 };
 let lang = 'en', mode = 'look', at = 0, map = null, run = 0;
 const seen = new Set([0]);
@@ -275,12 +273,11 @@ function speak(l) {
  document.querySelectorAll('[data-hu]').forEach(e => { e.dataset.en ??= e.textContent; e.textContent = e.dataset[l]; });
  document.querySelectorAll('[data-hu-label]').forEach(e => { e.dataset.enLabel ??= e.getAttribute('aria-label'); e.setAttribute('aria-label', e.dataset[l + 'Label']); });
  $('lang').textContent = T[l].other; $('lang').lang = l === 'en' ? 'hu' : 'en';
- const [s, b] = T[l].mail; $('mail').href = `mailto:syntenomica@gmail.com?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b.replace(/\n/g, '\r\n'))}`;
  say(); room();
 }
 $('lang').addEventListener('click', () => speak(lang === 'en' ? 'hu' : 'en'));
 $('copy').addEventListener('click', async e => {
- try { await navigator.clipboard.writeText('syntenomica@gmail.com'); e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copy, 1800); } catch { location.href = $('mail').href; }
+ try { await navigator.clipboard.writeText('syntenomica@gmail.com'); e.target.textContent = T[lang].copied; setTimeout(() => e.target.textContent = T[lang].copy, 1800); } catch { location.href = 'mailto:syntenomica@gmail.com'; }
 });
 const asked = new URLSearchParams(location.search).get('lang');
 speak(asked === 'hu' || asked !== 'en' && navigator.language.toLowerCase().startsWith('hu') ? 'hu' : 'en');
