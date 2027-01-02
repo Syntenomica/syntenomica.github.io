@@ -72,6 +72,10 @@ ol p{color:var(--muted);margin-top:4px}
 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);margin:40px 0 0}
 dt{font-weight:600;font-size:1.08rem}
 dd{margin:6px 0 0;color:var(--muted)}
+.other{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px clamp(32px,7vw,110px);align-items:center}
+.other p{margin-top:18px;color:var(--muted)}
+.other .btn{margin-top:28px}
+.other img{display:block;width:100%;height:auto;border-radius:14px}
 footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:.94rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
 footer a{color:var(--ink);padding:6px 0}
@@ -85,7 +89,7 @@ footer span{flex:1 1 16rem;padding:6px 0}
  .do{margin-top:0}
  .comb{margin-bottom:16px}
  .acts .btn{width:100%}
- .join,dl{grid-template-columns:1fr}
+ .join,dl,.other{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -133,6 +137,14 @@ footer span{flex:1 1 16rem;padding:6px 0}
   <div><dt data-hu="Vidd tovább">Take it with you</dt><dd data-hu="Képek és mérések egy csomagban, amelyet Python vagy R is beolvas.">Pictures and measurements in one package that Python or R can read.</dd></div>
  </dl>
  <p class="small" style="margin-top:44px" data-hu="A feldolgozás a telefonodon fut. Nincs fiók, nincs hirdetés. A Syntenomica nem diagnosztikai eszköz.">Processing runs on your phone. No account, no ads. Syntenomica is not a diagnostic tool.</p>
+</div></section>
+<section class="band" id="origamin"><div class="wrap other">
+ <div>
+  <h2 data-hu="Másik munkám: fehérjék papírból">Also by me: proteins made of paper</h2>
+  <p data-hu="Az Origamin egy valódi fehérje megmért alakjából egyetlen papírcsíkot számol, rányomtatott hajtásvonalakkal. Ez itt a GFP, egy medúza fehérjéje: ezzel teszik világítóvá a sejteket a mikroszkóp alatt. Húzd a csíkot, és összehajlik, vagy nyomtasd ki, és hajtsd össze te. Ingyenes, nyílt forráskódú, a böngészőben fut.">Origamin turns the measured shape of a real protein into one strip of paper with printed creases. This one is GFP, the jellyfish protein biologists use to make cells glow under the microscope. Pull the strip and it folds, or print it and fold it yourself. Free, open source, in your browser.</p>
+  <a class="btn" href="https://syntenomica.github.io/origamin/#gfp" data-hu="Megnyitom az Origamint">Open Origamin</a>
+ </div>
+ <a href="https://syntenomica.github.io/origamin/#gfp" tabindex="-1" aria-hidden="true"><img src="origamin.webp" width="1320" height="860" loading="lazy" alt=""></a>
 </div></section>
 </main>
 <footer><div class="wrap"><span data-hu="A Syntenomicát Sági Dániel készíti Magyarországon.">Syntenomica is made by Dániel Sági in Hungary.</span><a href="privacy/" data-hu="Adatvédelem (angolul)">Privacy</a><a href="https://github.com/Syntenomica">GitHub</a><a href="mailto:syntenomica@gmail.com">syntenomica@gmail.com</a></div></footer>
